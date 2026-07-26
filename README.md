@@ -53,4 +53,10 @@ $$\tau = 0.588 \times 10.197 \approx 6.00 \text{ kg}\cdot\text{cm}$$[cite: 1]
 
 ## 7. المشاكل الميكانيكية المتوقعة والتحديات
 * **انزلاق الأرجل (Foot Slippage):** الحل المقترح هو إضافة طبقة مطاطية (Rubber Tips) أسفل الأرجل لزيادة معامل الاحتكاك مع الأرض[cite: 1].
-* **الخلوص الميكانيكي (Backlash):** وجود فجوات بسيطة في تروس المحركات يسبب اهتزازات، ويمكن تقليله برمجياً عبر تمليس منحنيات التسارع (Soft Starting)[cite: 1].
+* **الخلوص الميكانيكي (Backlash):** وجود فجوات بسيطة في تروس المحركات يسبب اهتزازات، ويمكن تقليله برمجياً عبر تمليس منحنيات التسارع (SoftStarting)[cite: 1].
+---
+
+## Onshape 3D CAD Model
+
+[View and Edit 3D Model on Onshape](https://cad.onshape.com/documents/784342ab67e16b1cfd82fc0d/w/cf228fdd113ff82a5b3f0c9d/e/f973c963000655ee2d4ceb42?renderMode=0&uiState=6a660fc50a96a33403ab9497)
+<img width="2520" height="1379" alt="robot_dog_onshape_preview" src="https://github.com/user-attachments/assets/2f2086c8-6ee8-456a-8290-22c6dd17263c" />

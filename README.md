@@ -1,62 +1,132 @@
-# التصميم الميكانيكي الأولي لكلب روبوتي بسيط (Robot Dog)
+# 🐕 التصميم الميكانيكي للكلب الروبوتي (Quadruped Robot Dog)
+### 🏢 المهمة التدريبية - شركة الأساليب الذكية (Smart Methods)
 
-المهمة التدريبية الخاصة بالتدريب الصيفي لدى **الأساليب الذكية (Smart Methods)**.
-
----
-
-## 📸 نظرة عامة على التصميم (Robot Preview)
-التصميم الميكانيكي المطور للكلب الروبوتي بعد إنشائه باستخدام كود OpenSCAD البارامتري وتوزيع المفاصل الكروية:
-
-![Robot Dog Design](robot_dog_preview.png)
+[![Onshape CAD](https://img.shields.io/badge/CAD_Platform-Onshape-0066FF.svg?logo=onshape&logoColor=white)](https://cad.onshape.com)
+[![Robot Type](https://img.shields.io/badge/Kinematics-8--DoF_Quadruped-4CAF50.svg)](#-نظام-المفاصل-ودرجات-الحرية-kinematics--degrees-of-freedom)
+[![Status](https://img.shields.io/badge/Status-Completed-success.svg)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Organization](https://img.shields.io/badge/Sponsored_by-Smart_Methods-FF6F00.svg)](https://s-m.com.sa/)
 
 ---
 
-## 1. شكل الجسم والهيكل الميكانيكي (Chassis Design)
-تم تصميم الهيكل بشكل صندوقي مفرغ لتقليل الوزن الكلي وتوفير مساحة داخلية لحفظ المكونات الإلكترونية والبطارية، مع عمل تجاويف ميكانيكية مخصصة لتثبيت محركات السيرفو بشكل واقعي[cite: 1]:
-* **طول الجسم (Body Length):** `140 mm`[cite: 1].
-* **عرض الجسم (Body Width):** `65 mm`[cite: 1].
-* **ارتفاع الجسم (Body Height):** `32 mm`[cite: 1].
+## 📖 جدول المحتويات (Table of Contents)
+- [نظرة عامة على المشروع (Overview)](#-نظرة-عامة-على-المشروع-overview)
+- [معاينة التصميم ثلاثي الأبعاد (3D Model Preview)](#-معاينة-التصميم-ثلاثي-الأبعاد-3d-model-preview)
+- [المواصفات الميكانيكية وتشريح الأجزاء (Mechanical BOM & Anatomy)](#-المواصفات-الميكانيكية-وتشريح-الأجزاء-mechanical-bom--anatomy)
+- [نظام المفاصل ودرجات الحرية (Kinematics & Degrees of Freedom)](#-نظام-المفاصل-ودرجات-الحرية-kinematics--degrees-of-freedom)
+- [إرشادات الطباعة ثلاثية الأبعاد (3D Printing Guidelines)](#-إرشادات-الطباعة-ثلاثية-الأبعاد-3d-printing-guidelines)
+- [هيكلية المستودع (Repository Structure)](#-هيكلية-المستودع-repository-structure)
+- [طريقة فتح والتعديل على التصميم (Onshape Workflow)](#-طريقة-فتح-والتعديل-على-التصميم-onshape-workflow)
+- [معلومات المهندس والمشرف (Author & Credits)](#-معلومات-المهندس-والمشرف-author--credits)
 
-## 2. تصميم الأرجل ودرجات الحرية (Degrees of Freedom - DoF)
-تم اعتماد **درجتي حرية (2 DoF) لكل رجل**، ليصبح المجموع الإجمالي للروبوت **8 درجات حرية (8 DoF)**[cite: 1]. يتكون تصميم الأرجل من مفصلين أساسيين يدعمان الحركة في مستوى ثنائي الأبعاد[cite: 1]:
-1. **مفصل الفخذ (Hip Joint):** يتيح حركة الرجل للأمام والخلف (Pitch) للمساعدة في الدفع والتقدم[cite: 1].
-2. **مفصل الركبة (Knee Joint):** يتيح حركة الساق للأمام والخلف لرفع الرجل عن الأرض وتجاوز العقبات[cite: 1].
-
-## 3. اختيار المحركات الميكانيكية (Actuators Selection)
-تم اختيار محركات السيرفو من نوع **MG996R** بناءً على الميزات التالية[cite: 1]:
-* **عزم الدوران (Torque):** يصل إلى $11 \text{ kg}\cdot\text{cm}$ عند جهد $6\text{V}$، وهو كافٍ لرفع وزن الهيكل[cite: 1].
-* **التروس:** مصنوعة بالكامل من المعدن (Metal Gears) لتحمل الصدمات الميكانيكية والاهتزازات أثناء ملامسة الأرجل للأرض[cite: 1].
-
-## 4. حساب العزم المبدئي للمفصل (Torque Calculation)
-لحساب العزم الأدنى المطلوب لضمان قدرة المحرك على رفع الروبوت في أسوأ الحالات الميكانيكية (Worst-Case Scenario) عندما تكون الرجل ممتدة بالكامل بشكل أفقي[cite: 1]:
-
-* **الكتلة الكلية المتوقعة (M):** $1.2 \text{ kg}$[cite: 1].
-* **القوة الإجمالية بفعل الجاذبية (F_total):** $M \times g = 1.2 \times 9.81 \approx 11.77 \text{ N}$[cite: 1].
-* **القوة المؤثرة على الرجل الواحدة (F_leg):** في حالة الوقوف على رجلين فقط أثناء الخطو: $11.77 / 2 = 5.88 \text{ N}$[cite: 1].
-* **طول ذراع العزم الأقصى (L):** $10 \text{ cm} = 0.1 \text{ m}$[cite: 1].
-
-**المعادلة الرياضية وحساب العزم ($\tau$):**
-$$\tau = F_{\text{leg}} \times L$$
-$$\tau = 5.88 \text{ N} \times 0.1 \text{ m} = 0.588 \text{ N}\cdot\text{m}$$[cite: 1]
-
-**تحويل العزم إلى وحدة ($\text{kg}\cdot\text{cm}$):**
-$$\tau = 0.588 \times 10.197 \approx 6.00 \text{ kg}\cdot\text{cm}$$[cite: 1]
-
-بما أن عزم محرك **MG996R** المختار هو $11 \text{ kg}\cdot\text{cm}$[cite: 1]، فهو يوفر معامل أمان (Safety Factor) يقارب **1.83**[cite: 1]، وهو ممتاز جداً للتغلب على قوى القصور الذاتي والاهتزازات.
-
-## 5. الثبات ومركز الجاذبية (Stability & Center of Gravity)
-* **الثبات الساكن (Static Stability):** يتوسط مركز الجاذبية (CoG) الهيكل تماماً وتلامس الأرجل الأربعة الأرض، مما يوفر مساحة دعم مستقرة ويمنع الانقلاب الميكانيكي[cite: 1].
-* **الثبات الديناميكي (Dynamic Stability):** أثناء المشي، يتم تخطيط المسار الحركي بحيث يتم نقل ثقل الجسم باتجاه الأرجل الثلاثة الثابتة قبل رفع الرجل الرابعة لضمان بقاء مسقط مركز الجاذبية داخل مثلث الدعم[cite: 1].
-
-## 6. طريقة المشي المقترحة (Gait Planning)
-تم اقتراح مشية **الزحف الرباعية المنتظمة (Crawl Gait)**[cite: 1]. وهي مشية ساكنة ومستقرة جداً (Statically Stable) تعتمد على تحريك رجل واحدة فقط في كل خطوة مع الحفاظ على الأرجل الثلاثة الأخرى ثابتة على الأرض[cite: 1].
-
-## 7. المشاكل الميكانيكية المتوقعة والتحديات
-* **انزلاق الأرجل (Foot Slippage):** الحل المقترح هو إضافة طبقة مطاطية (Rubber Tips) أسفل الأرجل لزيادة معامل الاحتكاك مع الأرض[cite: 1].
-* **الخلوص الميكانيكي (Backlash):** وجود فجوات بسيطة في تروس المحركات يسبب اهتزازات، ويمكن تقليله برمجياً عبر تمليس منحنيات التسارع (SoftStarting)[cite: 1].
 ---
 
-## Onshape 3D CAD Model
+## 🌟 نظرة عامة على المشروع (Overview)
 
-[View and Edit 3D Model on Onshape](https://cad.onshape.com/documents/784342ab67e16b1cfd82fc0d/w/cf228fdd113ff82a5b3f0c9d/e/f973c963000655ee2d4ceb42?renderMode=0&uiState=6a660fc50a96a33403ab9497)
-<img width="2520" height="1379" alt="robot_dog_onshape_preview" src="https://github.com/user-attachments/assets/2f2086c8-6ee8-456a-8290-22c6dd17263c" />
+يقدم هذا المستودع نموذج التصميم الميكانيكي الأولي والشامل لروبوت رباعي الأرجل (**Quadruped Robot Dog**) تم تصميمه وتجميعه بالكامل باستخدام منصة السحابة الهندسية **Onshape CAD** كجزء من مهام التدريب الميداني الصيفي لدى **شركة الأساليب الذكية (Smart Methods)**.
+
+### 🎯 أهداف التصميم:
+1. **البساطة الهندسية (Parametric Simplicity)**: تصميم موديولر يسهل تصنيعه وتجميعه عبر تقنيات الطباعة ثلاثية الأبعاد.
+2. **محاكاة الحركة الحركية (Kinematics Simulation)**: تطبيق 8 مفاصل دورانية (**Revolute Mates**) تتيح حركة متقدمة ومستقرة للأرجل الأربعة لمحاكاة المشي الواقعي.
+3. **توزيع الأحمال والاتزان**: مراعاة مركز الثقل (**Center of Mass**) في الهيكل الأوسط لدعم تثبيت البطارية ووحدات التحكم والمحركات السيرفو (Servos/Actuators).
+
+---
+
+## 📸 معاينة التصميم ثلاثي الأبعاد (3D Model Preview)
+
+<div align="center">
+  <img src="robot_dog_preview.png" alt="Robot Dog 3D Assembly Preview" width="850px" style="border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);" />
+  <p><em>الشكل (1): التجميع الميكانيكي الكامل للكلب الروبوتي (Assembly 1) مع توضيح وضعية الوقوف وتوزيع الأطراف الأربعة.</em></p>
+</div>
+
+---
+
+## 🔩 المواصفات الميكانيكية وتشريح الأجزاء (Mechanical BOM & Anatomy)
+
+يتكون الروبوت من 3 أجزاء رئيسية تم تكرارها وتجميعها لتشكيل الهيكل الكامل:
+
+| الجزء (Part) | المعرف في Onshape | الكمية (Qty) | اللون التمييزي | الوظيفة الميكانيكية |
+| :--- | :--- | :---: | :---: | :--- |
+| **الهيكل الرئيسي (Main Chassis / Torso)** | `Part 1 <1>` | 1 | 🔵 سماوي (Cyan) | الشاسيه المركزي الحامل للبطارية، اللوحة الرئيسية، ونقاط ارتكاز الأوراك الأربعة. |
+| **الفخذ / الساق العلوية (Upper Leg / Thigh)** | `Part 2 <1..4>` | 4 | ⚪ رمادي (Grey) | ذراع التوصيل العلوي الذي يربط مفصل الورك بمفصل الركبة. |
+| **الساق السفلية / القدم (Lower Leg / Shin)** | `Part 3 <1..4>` | 4 | 🔷 أزرق داكن (Dark Blue) | الطرف النهائي الملامس لسطح الأرض والمتحكم بمدى الارتفاع والخطو. |
+
+---
+
+## ⚙️ نظام المفاصل ودرجات الحرية (Kinematics & Degrees of Freedom)
+
+يتميز الروبوت بـ **8 درجات حرية (8-DoF)** موزعة بواقع **2 DoF لكل طرف**، وتم بناؤها في بيئة التجميع باستخدام مفاصل دورانية محددة:
+
+```mermaid
+graph TD
+    Chassis["🏛️ الهيكل الرئيسي (Part 1 - Torso)"]
+    
+    Chassis -->|"Revolute 1 (Hip Front-Right)"| FL_Upper["الجزء العلوي (Part 2 - FR)"]
+    Chassis -->|"Revolute 2 (Hip Front-Left)"| FR_Upper["الجزء العلوي (Part 2 - FL)"]
+    Chassis -->|"Revolute 3 (Hip Rear-Right)"| RL_Upper["الجزء العلوي (Part 2 - RR)"]
+    Chassis -->|"Revolute 4 (Hip Rear-Left)"| RR_Upper["الجزء العلوي (Part 2 - RL)"]
+
+    FL_Upper -->|"Revolute 5 (Knee Front-Right)"| FL_Lower["الساق السفلية (Part 3 - FR)"]
+    FR_Upper -->|"Revolute 6 (Knee Front-Left)"| FR_Lower["الساق السفلية (Part 3 - FL)"]
+    RL_Upper -->|"Revolute 7 (Knee Rear-Right)"| RL_Lower["الساق السفلية (Part 3 - RR)"]
+    RR_Upper -->|"Revolute 8 (Knee Rear-Left)"| RR_Lower["الساق السفلية (Part 3 - RL)"]
+
+    classDef torso fill:#5bc0de,stroke:#0275d8,stroke-width:2px,color:#fff;
+    classDef upper fill:#777,stroke:#333,stroke-width:2px,color:#fff;
+    classDef lower fill:#1e40af,stroke:#0f172a,stroke-width:2px,color:#fff;
+
+    class Chassis torso;
+    class FL_Upper,FR_Upper,RL_Upper,RR_Upper upper;
+    class FL_Lower,FR_Lower,RL_Lower,RR_Lower lower;
+```
+
+### 📋 جدول المفاصل الحركية (Mate Features):
+- **مفاصل الورك (Hip Revolute Mates 1-4)**: تتيح زاوية دوران على محور `Y/Z` للتأرجح الأمامي والخلفي للأرجل.
+- **مفاصل الركبة (Knee Revolute Mates 5-8)**: تتيح ثني وبسط الساق السفلية لامتصاص الصدمات وتحقيق خطوة المشي.
+
+---
+
+## 🖨️ إرشادات الطباعة ثلاثية الأبعاد (3D Printing Guidelines)
+
+تمت تهيئة ملفات الـ `STL` لتكون جاهزة للتصنيع عبر طابعات الـ FDM:
+
+| المعيار (Parameter) | القيمة الموصى بها (Recommended Value) |
+| :--- | :--- |
+| **نوع المادة (Filament)** | `PLA+` أو `PETG` (لتحمل إجهاد المفاصل الميكانيكية) |
+| **ارتفاع الطبقة (Layer Height)** | `0.20 mm` (دقة قياسية متوازنة بين السرعة والصلابة) |
+| **كثافة الملء الداخلي (Infill)** | `30% - 40%` (نمط **Gyroid** أو **Grid** لصلابة الالتواء) |
+| **عدد الجدران الخارجية (Wall Loops)** | `3 إلى 4 جدران` (Wall perimeters) |
+| **الدعامات (Supports)** | يُفضل تفعيل Tree Supports عند مفاصل التثبيت الثنائية |
+
+---
+
+## 📁 هيكلية المستودع (Repository Structure)
+
+```text
+3D-dog-design/
+├── README.md                     # التوثيق الشامل ودليل المشروع
+├── robot_dog_preview.png         # لقطة الشاشة والصورة التوضيحية للتصميم
+├── Part Studio 1 - Part 2.stl    # ملف STL للجزء العلوي من الأرجل (Upper Leg / Thigh)
+└── Part Studio 1 - Part 3.stl    # ملف STL للجزء السفلي من الأرجل (Lower Leg / Shin)
+```
+
+---
+
+## 🛠️ طريقة فتح والتعديل على التصميم (Onshape Workflow)
+
+1. تسجيل الدخول إلى منصة [Onshape CAD](https://cad.onshape.com).
+2. فتح المستند باسم المشروع: **`3d dog`**.
+3. الانتقال إلى تبويب **`Part Studio 1`** لتعديل أبعاد القطع أو نمذجة مسارات مسامير التثبيت.
+4. الانتقال إلى تبويب **`Assembly 1`** لمراجعة حركة المفاصل (**Animate Mates**) والتحقق من درجات الحرية ونطاق الحركة الميكانيكية.
+
+---
+
+## 👤 معلومات المهندس والمشرف (Author & Credits)
+
+- **إعداد وتصميم المهندس**: خالد الغزواني (**Khalid Al-Ghazwani**) — [@alghzwanik9](https://github.com/alghzwanik9)
+- **الجهة المشرفة**: شركة **الأساليب الذكية (Smart Methods)** — التدريب الصيفي للهندسة والذكاء الاصطناعي والروبوتات.
+
+---
+<div align="center">
+  <sub>تم تطوير وتوثيق هذا المشروع وفق أعلى معايير التصميم الهندسي الميكانيكي 🚀</sub>
+</div>
